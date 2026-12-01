@@ -7,12 +7,18 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="עידן הפיצה, הפיצריה של השכונה בחולון. פיצה, פסטות, מלוואח וג׳חנון במשלוח. כשר למהדרין. פרופסור שור 16, חולון. 03-558-2020">
 <meta name="theme-color" content="#1C130E">
-<!-- DEPLOY STEP: patch og:url and og:image with the live absolute URL -->
 <meta property="og:title" content="עידן הפיצה">
 <meta property="og:description" content="אותו טעם מיוחד כבר שנים. פיצה במשלוח בחולון.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://example.com/">
-<meta property="og:image" content="https://example.com/assets/hero-ending.jpg">
+<meta property="og:url" content="https://idan-pizza-by1s.vercel.app/">
+<link rel="canonical" href="https://idan-pizza-by1s.vercel.app/">
+<meta property="og:image" content="https://idan-pizza-by1s.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "עידן הפיצה", "url": "https://idan-pizza-by1s.vercel.app/", "image": "https://idan-pizza-by1s.vercel.app/assets/og.jpg", "telephone": "+972-3-558-2020", "servesCuisine": ["פיצה", "פסטה", "מאכלים תימניים"], "priceRange": "₪₪", "address": {"@type": "PostalAddress", "streetAddress": "פרופסור שור 16", "addressLocality": "חולון", "addressCountry": "IL"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "10:00", "closes": "23:59"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "19:30", "closes": "23:59"}], "hasMenu": "https://idan-pizza-by1s.vercel.app/#menu", "acceptsReservations": false}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23E2B26A'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23D63F27'/%3E%3Ccircle cx='24' cy='26' r='4' fill='%231C130E'/%3E%3Ccircle cx='40' cy='36' r='4' fill='%231C130E'/%3E%3Ccircle cx='30' cy='42' r='3' fill='%23F6EEE1'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,7 +118,8 @@ main,footer,.top{position:relative;z-index:1}
   .mnav a:last-child{border-bottom:0;color:var(--accent)}
 }
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-@media (max-width:360px){.top .btn .num{display:none}}
+.brand,.top .btn{white-space:nowrap}
+@media (max-width:400px){.top .btn .num{display:none}.brand{font-size:21px}}
 
 /* ===== hero ===== */
 .hero{position:relative;height:600vh}
@@ -150,6 +157,13 @@ main,footer,.top{position:relative;z-index:1}
 .band .lead{opacity:clamp(0,(var(--k,0) - .5)*3,1);transform:translateY(calc((1 - clamp(0,(var(--k,0) - .5)*3,1))*12px))}
 .band .cta-row{opacity:clamp(0,(var(--k,0) - .74)*4,1)}
 .band .accent{color:var(--accent)}
+@media (max-height:520px) and (orientation:landscape){
+  .band h1,.band h2{font-size:clamp(26px,4.2vw,42px)}
+  .band .lead{font-size:15px;margin-top:6px}
+  .band .eyebrow{margin-bottom:4px}
+  .band .cta-row{margin-top:12px;gap:8px}
+  .band .cta-row .btn{padding:10px 14px;font-size:15px}
+}
 @media (max-width:720px), (orientation: portrait) and (max-width: 1024px){
   .hero{height:520vh}
   .scrim{background:linear-gradient(to top,rgba(14,9,6,.9) 0%,rgba(14,9,6,.55) 32%,rgba(14,9,6,0) 55%),linear-gradient(to bottom,rgba(14,9,6,.7) 0%,rgba(14,9,6,0) 18%)}
@@ -1142,7 +1156,8 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
     var sh = stage.clientHeight;
     bands.forEach(function(B){
       if (phone || !sh) { B.el.classList.remove("placed"); return; }
-      B.el.style.setProperty("--bt", Math.round((sh - B.el.offsetHeight) / 2) + "px");
+      var topBar = ($("#topbar") || {}).offsetHeight || 0;
+      B.el.style.setProperty("--bt", Math.max(topBar + 8, Math.round((sh - B.el.offsetHeight) / 2 + topBar / 2)) + "px");
       B.el.classList.add("placed");
     });
   }

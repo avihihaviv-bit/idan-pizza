@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://idan-pizza-by1s.vercel.app/sitemap.xml
