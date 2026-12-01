@@ -270,6 +270,55 @@ section.sec{padding-block:110px}
   .board .col{display:none}
   .board .col.on{display:block;border:0;animation:drop .35s var(--ease-out)}
 }
+
+/* pizza builder */
+.bgrid{display:grid;grid-template-columns:1.35fr .9fr;gap:32px;align-items:start}
+.bopts{display:grid;gap:22px;min-width:0}
+.seg{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.seg legend{font-family:var(--f-label);font-size:13px;letter-spacing:.08em;color:var(--text-secondary);margin-bottom:10px;padding:0}
+.seg label,.tp{position:relative;cursor:pointer}
+.seg input,.tp input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:inline-flex;align-items:baseline;gap:8px;padding:12px 16px;border-radius:12px;border:1.5px solid var(--line-strong);background:rgba(246,238,225,.04);font-weight:500;transition:background-color .25s,border-color .25s,transform .25s var(--ease-out)}
+.seg small{font-family:var(--f-label);font-size:13px;color:var(--text-secondary);direction:ltr}
+.seg input:checked + span{background:var(--accent);border-color:var(--accent)}
+.seg input:checked + span small{color:var(--text-primary)}
+.seg input:focus-visible + span,.tp input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+.seg label:hover span,.tp:hover span{border-color:var(--text-primary)}
+.gf-only.off{opacity:.35;pointer-events:none}
+.tgroup{display:flex;flex-wrap:wrap;gap:8px}
+.tg-title{flex-basis:100%;font:400 20px/1.2 var(--f-display)}
+.tp span{display:inline-flex;align-items:baseline;gap:6px;padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);font-size:15px;transition:background-color .25s,border-color .25s}
+.tp i{font-style:normal;font-family:var(--f-label);font-size:12px;color:var(--text-secondary);direction:ltr}
+.tp input:checked + span{background:rgba(134,174,98,.18);border-color:var(--basil)}
+.tp input:checked + span::before{content:"✓";color:var(--basil);font-weight:700}
+.bsum{position:sticky;top:90px;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;gap:14px;min-width:0}
+.pz{width:min(220px,70%);margin:0 auto}
+.pz svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 22px rgba(0,0,0,.45))}
+.pz circle.d{transition:opacity .3s}
+.sum-lines{display:grid;gap:4px;font-size:15px;color:var(--text-secondary)}
+.sum-lines b{color:var(--text-primary);font-weight:500}
+.qty{display:flex;align-items:center;gap:10px}
+.qty span{margin-inline-end:auto;color:var(--text-secondary)}
+.qty button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-strong);background:transparent;color:var(--text-primary);font-size:20px;cursor:pointer}
+.qty output{min-width:2ch;text-align:center;font:500 20px/1 var(--f-label)}
+.total{display:flex;align-items:baseline;justify-content:space-between;border-top:1px dashed var(--line);padding-top:12px}
+.total b{font:400 40px/1 var(--f-display);color:var(--accent)}
+.btn.wa-send{background:#1FAF55;border-color:#1FAF55;width:100%}
+.btn.wa-send:hover{background:#25C462;border-color:#25C462}
+.bsum .mini{justify-self:center}
+.bnote{margin:0;font-size:13px;color:var(--text-secondary);line-height:1.5}
+@media (max-width:900px){.bgrid{grid-template-columns:1fr}.bsum{position:static}}
+
+/* faq */
+.faq-list{display:grid;gap:10px;max-width:820px}
+.faq-list details{border:1px solid var(--line);border-radius:14px;background:rgba(42,29,21,.55);transition:border-color .3s}
+.faq-list details[open]{border-color:var(--line-strong)}
+.faq-list summary{cursor:pointer;list-style:none;padding:18px 20px;font:400 21px/1.3 var(--f-display);display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary::after{content:"+";font:400 26px/1 var(--f-body);color:var(--accent);transition:transform .3s var(--ease-out)}
+.faq-list details[open] summary::after{transform:rotate(45deg)}
+.faq-list p{margin:0;padding:0 20px 18px;color:var(--text-secondary)}
+
 .menu-note{margin-top:20px;color:var(--text-secondary);font-size:15px}
 @media (max-width:960px){.board{grid-template-columns:1fr 1fr}.col{border-inline-start:1px dashed var(--line)}.col:nth-child(odd){border-inline-start:0}.col:nth-child(n+3){border-top:1px dashed var(--line)}}
 @media (max-width:540px){.board{grid-template-columns:1fr}.col{border-inline-start:0}.col + .col{border-top:1px dashed var(--line)}}
@@ -409,6 +458,7 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
       <a href="#top">דף הבית</a>
       <a href="#oven">התנור</a>
       <a href="#menu">התפריט</a>
+      <a href="#build">בנו פיצה</a>
       <a href="#reviews">ביקורות</a>
       <a href="#visit">שעות ומיקום</a>
     </nav>
@@ -419,7 +469,9 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
     <a href="#top">דף הבית</a>
     <a href="#oven">התנור</a>
     <a href="#menu">התפריט</a>
+    <a href="#build">בנו פיצה</a>
     <a href="#reviews">ביקורות</a>
+    <a href="#faq">שאלות נפוצות</a>
     <a href="#visit">שעות ומיקום</a>
     <a href="#order">הזמנה</a>
   </nav>
@@ -540,6 +592,98 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
     </div>
   </section>
 
+  <section class="sec builder" id="build">
+    <div class="wrap">
+      <div class="head rv">
+        <svg class="spiral" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 32c0-3 4-3 4 0s-5 6-8 3-2-10 4-11 12 4 11 11-9 13-17 11-14-9-12-17" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="--len:150"/></svg>
+        <span class="label">הזמנה בוואטסאפ</span>
+        <h2>בנו את הפיצה שלכם</h2>
+        <p>בוחרים גודל, בצק, רוטב ותוספות. המחיר מתעדכן תוך כדי, ובלחיצה אחת ההזמנה נשלחת אלינו בוואטסאפ.</p>
+      </div>
+      <form class="bgrid" id="builder" novalidate>
+        <div class="bopts">
+          <fieldset class="seg">
+            <legend>גודל</legend>
+            <label><input type="radio" name="size" id="sz-s" value="S"><span>אישית S<small>₪37</small></span></label>
+            <label><input type="radio" name="size" id="sz-l" value="L" checked><span>משפחתית L<small>₪64</small></span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>בצק</legend>
+            <label><input type="radio" name="dough" id="dg-thin" value="דק" checked><span>דק</span></label>
+            <label><input type="radio" name="dough" id="dg-thick" value="עבה"><span>עבה</span></label>
+            <label class="gf-only"><input type="checkbox" name="gf" id="dg-gf"><span>ללא גלוטן<small>+₪5</small></span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>רוטב</legend>
+            <label><input type="radio" name="sauce" id="sc-tom" value="עגבניות" checked><span>עגבניות</span></label>
+            <label><input type="radio" name="sauce" id="sc-cream" value="שמנת פטריות"><span>שמנת פטריות<small class="sauce-pr" data-s="12" data-l="24"></small></span></label>
+            <label><input type="radio" name="sauce" id="sc-rose" value="רוזה"><span>רוזה<small class="sauce-pr" data-s="16" data-l="34"></small></span></label>
+          </fieldset>
+          <fieldset class="seg">
+            <legend>תוספות</legend>
+            <label><input type="radio" name="mode" id="md-whole" value="whole" checked><span>על כל המגש</span></label>
+            <label><input type="radio" name="mode" id="md-half" value="half"><span>חצי חצי</span></label>
+          </fieldset>
+          <div class="tgroup" id="tgA">
+            <div class="tg-title" id="tgA-title">תוספות</div>
+            <label class="tp"><input type="checkbox" id="tp-A-0" data-g="A" data-name="זיתים ירוקים" data-prem="0"><span>זיתים ירוקים <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-1" data-g="A" data-name="זיתים שחורים" data-prem="0"><span>זיתים שחורים <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-2" data-g="A" data-name="תירס" data-prem="0"><span>תירס <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-3" data-g="A" data-name="בצל" data-prem="0"><span>בצל <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-4" data-g="A" data-name="עגבנייה" data-prem="0"><span>עגבנייה <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-5" data-g="A" data-name="פלפל חריף" data-prem="0"><span>פלפל חריף <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-6" data-g="A" data-name="פטריות" data-prem="0"><span>פטריות <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-7" data-g="A" data-name="גבינה בולגרית" data-prem="1"><span>גבינה בולגרית <i class="tp-pr" data-prem="1"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-8" data-g="A" data-name="אקסטרה גבינה" data-prem="1"><span>אקסטרה גבינה <i class="tp-pr" data-prem="1"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-9" data-g="A" data-name="ביצה קשה" data-prem="1"><span>ביצה קשה <i class="tp-pr" data-prem="1"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-A-10" data-g="A" data-name="פטריות טריות" data-prem="1"><span>פטריות טריות <i class="tp-pr" data-prem="1"></i></span></label>
+          </div>
+          <div class="tgroup" id="tgB" hidden>
+            <div class="tg-title">החצי השני</div>
+            <label class="tp"><input type="checkbox" id="tp-B-0" data-g="B" data-name="זיתים ירוקים" data-prem="0"><span>זיתים ירוקים <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-1" data-g="B" data-name="זיתים שחורים" data-prem="0"><span>זיתים שחורים <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-2" data-g="B" data-name="תירס" data-prem="0"><span>תירס <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-3" data-g="B" data-name="בצל" data-prem="0"><span>בצל <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-4" data-g="B" data-name="עגבנייה" data-prem="0"><span>עגבנייה <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-5" data-g="B" data-name="פלפל חריף" data-prem="0"><span>פלפל חריף <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-6" data-g="B" data-name="פטריות" data-prem="0"><span>פטריות <i class="tp-pr" data-prem="0"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-7" data-g="B" data-name="גבינה בולגרית" data-prem="1"><span>גבינה בולגרית <i class="tp-pr" data-prem="1"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-8" data-g="B" data-name="אקסטרה גבינה" data-prem="1"><span>אקסטרה גבינה <i class="tp-pr" data-prem="1"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-9" data-g="B" data-name="ביצה קשה" data-prem="1"><span>ביצה קשה <i class="tp-pr" data-prem="1"></i></span></label>
+            <label class="tp"><input type="checkbox" id="tp-B-10" data-g="B" data-name="פטריות טריות" data-prem="1"><span>פטריות טריות <i class="tp-pr" data-prem="1"></i></span></label>
+          </div>
+        </div>
+        <aside class="bsum" aria-live="polite">
+          <div class="pz" aria-hidden="true"><svg viewBox="0 0 200 200" id="pzSvg"><circle cx="100" cy="100" r="96" fill="#E2B26A"/><circle cx="100" cy="100" r="84" id="pzSauce" fill="#C8371F"/><circle cx="100" cy="100" r="80" fill="#F2D896" opacity=".85"/><line id="pzHalf" x1="100" y1="10" x2="100" y2="190" stroke="#8A5A26" stroke-width="2" stroke-dasharray="5 5" opacity="0"/><g id="pzDots"></g></svg></div>
+          <div class="sum-lines" id="sumLines"></div>
+          <div class="qty"><span>כמות</span><button type="button" id="qMinus" aria-label="פחות">−</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="יותר">+</button></div>
+          <div class="total"><span>סה״כ משוער</span><b class="num" id="total">₪64</b></div>
+          <a class="btn primary wa-send" id="waSend" href="#" target="_blank" rel="noopener">שליחת ההזמנה בוואטסאפ</a>
+          <button type="button" class="mini" id="copyOrder">העתקת ההזמנה</button>
+          <p class="bnote">המחיר לפי תפריט Wolt ונועד להערכה. המחיר הסופי ודמי המשלוח נמסרים באישור ההזמנה.</p>
+        </aside>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec faq" id="faq">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="label">שאלות נפוצות</span>
+        <h2>לפני שמזמינים</h2>
+      </div>
+      <div class="faq-list rv">
+        <details><summary>האוכל כשר?</summary><p>כן. המסעדה כשרה למהדרין וחלבית. פרטי ההשגחה המלאים מופיעים בתעודת הכשרות שבמסעדה.</p></details>
+        <details><summary>יש פיצה ללא גלוטן?</summary><p>כן. אפשר להזמין פיצה אישית על בצק ללא גלוטן, בתוספת ₪5.</p></details>
+        <details><summary>יש אפשרות טבעונית?</summary><p>כן. יש פיצה טבעונית עם גבינה טבעונית: אישית ב-₪42 ומשפחתית ב-₪72.</p></details>
+        <details><summary>איך מזמינים משלוח?</summary><p>בטלפון <span class="num">03-558-2020</span>, בוואטסאפ דרך "בנו את הפיצה שלכם", או באפליקציות Wolt ומשלוחה.</p></details>
+        <details><summary>אפשר לבחור תוספת אחרת לכל חצי מגש?</summary><p>כן. בוחרים "חצי חצי" ומרכיבים כל חצי בנפרד.</p></details>
+        <details><summary>אתם פתוחים בשבת?</summary><p>בשישי המסעדה סגורה. במוצאי שבת פותחים ב-19:30 ועובדים עד חצות.</p></details>
+        <details><summary>מה זה העסקיות?</summary><p>ארוחת צהריים במחיר קבוע: פיצה אישית, מלוואח, טוסט, זיווה, לחם שום או סלט גדול, וכולן מגיעות עם שתייה וסלט אישי.</p></details>
+      </div>
+    </div>
+  </section>
+
   <section class="sec" id="reviews">
     <div class="wrap review-grid rv">
       <div class="score">
@@ -648,7 +792,7 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
     <svg viewBox="0 0 32 32" aria-hidden="true"><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="13.5" fill="#fff">Wolt</text></svg>
     <span class="tip">הזמנה בוולט</span>
   </a>
-  <a class="fab wa" href="https://wa.me/97235582020?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%20%D7%94%D7%A4%D7%99%D7%A6%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F" target="_blank" rel="noopener" aria-label="הודעה בוואטסאפ">
+  <a class="fab wa" id="waFab" href="https://wa.me/97235582020?text=%D7%94%D7%99%D7%99%20%D7%A2%D7%99%D7%93%D7%9F%20%D7%94%D7%A4%D7%99%D7%A6%D7%94%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%96%D7%9E%D7%99%D7%9F" target="_blank" rel="noopener" aria-label="הודעה בוואטסאפ">
     <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.5A12.4 12.4 0 0 0 5.3 22.2L3.6 28.4l6.4-1.7A12.4 12.4 0 1 0 16 3.5Zm0 22.6c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.2 10.2 0 1 1 16 26.1Zm5.6-7.6c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.4 8.4 0 0 1-4.2-3.6c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.5 1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.8-.7 2-1.5.3-.7.3-1.3.2-1.5l-.6-.3Z"/></svg>
     <span class="tip">וואטסאפ</span>
   </a>
@@ -719,8 +863,12 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
   var bands = $$(".band").map(function(el){
     return { el: el, a: +el.dataset.a, b: +el.dataset.b, ramp: +el.dataset.ramp || 0, op: -1, k: -1, live: null };
   });
-  var POSTER_URL = "assets/hero-poster.jpg", FRAMES = 120;
-  var frameUrl = function(i){ return "assets/frames/f" + String(i + 1).padStart(3, "0") + ".webp"; };
+  var FRAMES = 120;
+  var POSTER_URL = innerWidth / innerHeight < 0.9 ? "assets/frames-m/f001.webp" : "assets/hero-poster.jpg";
+  /* phones and other tall screens get the vertical film (9:16), everything else the wide one */
+  var VERTICAL = innerWidth / innerHeight < 0.9;
+  var FRAME_DIR = VERTICAL ? "assets/frames-m/f" : "assets/frames/f";
+  var frameUrl = function(i){ return FRAME_DIR + String(i + 1).padStart(3, "0") + ".webp"; };
   var target = 0, shown = 0, rafId = null, lastTick = 0, heroOnScreen = true, scrubOn = false;
   var loadK = 0, loadStart = 0;
 
@@ -833,12 +981,38 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
     c2.drawImage(featC, 0, y);
     return j;
   }
+  /* the vertical film: full width, pizza whole, any extra height filled by the same frame softly blurred */
+  function paintVertical(cv, c2, idx){
+    var j = nearest(idx); if (j < 0) return -1;
+    var im = imgs[j], cw = cv.width, ch = cv.height, iw = im.naturalWidth, ih = im.naturalHeight;
+    var w = cw, h = cw * ih / iw;
+    if (h >= ch) { c2.drawImage(im, 0, (ch - h) * 0.35, w, h); return j; }
+    blurX.drawImage(im, 0, 0, iw, ih, 0, 0, 27, 48);
+    c2.imageSmoothingEnabled = true; c2.imageSmoothingQuality = "high";
+    var bs = Math.max(cw / 27, ch / 48) * 1.1;
+    c2.drawImage(blurC, (cw - 27 * bs) / 2, (ch - 48 * bs) / 2, 27 * bs, 48 * bs);
+    c2.fillStyle = "rgba(20,13,9,.3)"; c2.fillRect(0, 0, cw, ch);
+    var y = Math.round((ch - h) * 0.15);
+    if (featC.width !== cw || featC.height !== Math.ceil(h)) { featC.width = cw; featC.height = Math.ceil(h); }
+    featX.globalCompositeOperation = "source-over";
+    featX.clearRect(0, 0, featC.width, featC.height);
+    featX.drawImage(im, 0, 0, w, h);
+    featX.globalCompositeOperation = "destination-in";
+    var g = featX.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, y > 0 ? "rgba(0,0,0,0)" : "rgba(0,0,0,1)"); g.addColorStop(0.08, "rgba(0,0,0,1)");
+    g.addColorStop(0.86, "rgba(0,0,0,1)"); g.addColorStop(1, "rgba(0,0,0,0)");
+    featX.fillStyle = g; featX.fillRect(0, 0, featC.width, featC.height);
+    c2.drawImage(featC, 0, y);
+    return j;
+  }
   function drawHero(p){
     curIdx = Math.round(clamp(p, 0, 1) * (FRAMES - 1));
     var resized = fitCanvas(canvas);
     var j = nearest(curIdx);
     if (j !== lastDrawn || resized) {
-      lastDrawn = canvas.width / canvas.height < 1.05 ? paintPortrait(canvas, ctx, curIdx, p) : paint(canvas, ctx, curIdx, 0.5);
+      var tall = canvas.width / canvas.height < 1.05;
+      lastDrawn = VERTICAL ? (tall ? paintVertical(canvas, ctx, curIdx) : paint(canvas, ctx, curIdx, 0.5))
+                           : (tall ? paintPortrait(canvas, ctx, curIdx, p) : paint(canvas, ctx, curIdx, 0.5));
     }
   }
   function redraw(){ if (scrubOn) { lastDrawn = -1; drawHero(shown); } if (staticRun) staticRun(); }
@@ -1149,6 +1323,75 @@ html.a11y-still .spiral path{stroke-dashoffset:0}
     if (!document.body.classList.contains("scrolling")) document.body.classList.add("scrolling");
     clearTimeout(scrollT); scrollT = setTimeout(function(){ document.body.classList.remove("scrolling"); }, 700);
   }, { passive: true });
+
+  /* ---------- pizza builder: prices from the Wolt menu, order goes out on WhatsApp ---------- */
+  var WA_NUMBER = "97235582020";   /* the restaurant's WhatsApp number, international format */
+  var bf = $("#builder");
+  if (bf) {
+    var PRICE = { S: { base: 37, reg: 5, prem: 12, sauce: { "עגבניות": 0, "שמנת פטריות": 12, "רוזה": 16 } },
+                  L: { base: 64, reg: 10, prem: 16, sauce: { "עגבניות": 0, "שמנת פטריות": 24, "רוזה": 34 } } };
+    var qty = 1, orderText = "";
+    var DOTS = { "זיתים ירוקים": "#7A8B3A", "זיתים שחורים": "#1C130E", "תירס": "#F2C230", "בצל": "#EDE3F0", "עגבנייה": "#E0452B",
+                 "פלפל חריף": "#2F7D2F", "פטריות": "#CDB79C", "גבינה בולגרית": "#FFFFFF", "אקסטרה גבינה": "#FFE9A8", "ביצה קשה": "#F7D046", "פטריות טריות": "#B8A48A" };
+    function val(n){ var el = $('input[name="' + n + '"]:checked', bf); return el ? el.value : ""; }
+    function picked(g){ return $$('input[data-g="' + g + '"]:checked', bf).map(function(i){ return { name: i.dataset.name, prem: i.dataset.prem === "1" }; }); }
+    function drawDots(a, b, half){
+      var g = $("#pzDots"); g.innerHTML = "";
+      var r = rng(11);
+      function spray(list, side){
+        list.forEach(function(t){
+          for (var n = 0; n < 7; n++) {
+            var ang = r() * Math.PI * 2, rad = 12 + r() * 62;
+            var x = 100 + Math.cos(ang) * rad, y = 100 + Math.sin(ang) * rad;
+            if (side === "A" && x < 100) x = 200 - x;
+            if (side === "B" && x > 100) x = 200 - x;
+            var c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            c.setAttribute("cx", x.toFixed(1)); c.setAttribute("cy", y.toFixed(1)); c.setAttribute("r", (4 + r() * 2.5).toFixed(1));
+            c.setAttribute("fill", DOTS[t.name] || "#333"); c.setAttribute("class", "d");
+            g.appendChild(c);
+          }
+        });
+      }
+      spray(a, half ? "A" : ""); if (half) spray(b, "B");
+    }
+    function updateBuilder(){
+      var size = val("size") || "L", P = PRICE[size], half = val("mode") === "half";
+      var gfBox = $("#dg-gf"), gfLabel = gfBox.closest("label");
+      if (size === "L") { gfBox.checked = false; gfLabel.classList.add("off"); } else gfLabel.classList.remove("off");
+      $$(".sauce-pr", bf).forEach(function(el){ el.textContent = "+₪" + (size === "S" ? el.dataset.s : el.dataset.l); });
+      $$(".tp-pr", bf).forEach(function(el){ el.textContent = "+₪" + (el.dataset.prem === "1" ? P.prem : P.reg); });
+      $("#tgB").hidden = !half; $("#tgA-title").textContent = half ? "חצי ראשון" : "תוספות";
+      var a = picked("A"), b = half ? picked("B") : [];
+      var each = P.base + ($("#dg-gf").checked ? 5 : 0) + P.sauce[val("sauce")] +
+        a.concat(b).reduce(function(sum, t){ return sum + (t.prem ? P.prem : P.reg); }, 0);
+      var total = each * qty;
+      $("#total").textContent = "₪" + total;
+      $("#qVal").textContent = qty;
+      $("#pzSauce").setAttribute("fill", val("sauce") === "שמנת פטריות" ? "#E9DCC2" : val("sauce") === "רוזה" ? "#E07A5F" : "#C8371F");
+      $("#pzHalf").setAttribute("opacity", half ? ".8" : "0");
+      drawDots(a, b, half);
+      var names = function(l){ return l.length ? l.map(function(t){ return t.name; }).join(", ") : "בלי תוספות"; };
+      var lines = [
+        ["פיצה", (size === "S" ? "אישית S" : "משפחתית L") + ", בצק " + val("dough") + ($("#dg-gf").checked ? ", ללא גלוטן" : "")],
+        ["רוטב", val("sauce")]
+      ];
+      if (half) { lines.push(["חצי ראשון", names(a)]); lines.push(["חצי שני", names(b)]); }
+      else lines.push(["תוספות", names(a)]);
+      $("#sumLines").innerHTML = lines.map(function(l){ return "<div>" + l[0] + ": <b>" + l[1] + "</b></div>"; }).join("");
+      orderText = "היי עידן הפיצה, אשמח להזמין:\n" + qty + " × " + lines.map(function(l){ return l[0] + ": " + l[1]; }).join("\n") +
+        "\nסה״כ משוער: ₪" + total + "\n\nשם:\nכתובת למשלוח:\nטלפון:";
+      $("#waSend").href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(orderText);
+    }
+    bf.addEventListener("change", updateBuilder);
+    bf.addEventListener("submit", function(e){ e.preventDefault(); });
+    $("#qMinus").addEventListener("click", function(){ qty = Math.max(1, qty - 1); updateBuilder(); });
+    $("#qPlus").addEventListener("click", function(){ qty = Math.min(20, qty + 1); updateBuilder(); });
+    $("#copyOrder").addEventListener("click", function(){
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(orderText).then(function(){ say("ההזמנה הועתקה"); }, function(){ say("לא הצלחנו להעתיק. אפשר לשלוח בוואטסאפ"); });
+      else say("לא הצלחנו להעתיק. אפשר לשלוח בוואטסאפ");
+    });
+    updateBuilder();
+  }
   var yr = $("#year"); if (yr) yr.textContent = new Date().getFullYear();
 
   function placeBands(){
